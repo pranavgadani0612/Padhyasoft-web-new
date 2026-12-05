@@ -177,6 +177,8 @@ export default function Header() {
         <a className="logo" href="/" aria-label="Padhya Software Technologies – home">
           <img src={logo} alt="Padhya Software Technologies" width="157" height="44" />
         </a>
+        {/* main navigation landmark (display:contents keeps the existing flex layout of the header) */}
+        <nav aria-label="Main" style={{ display: "contents" }}>
         <ul id="menu" className={menuOpen ? "open" : undefined} style={menuTop ? { top: menuTop } : undefined}>
           <li className={`has-drop${drops.svc ? " open" : ""}${hoverOff ? " no-hover" : ""}`} onMouseEnter={() => setHovered("svc")} onMouseLeave={() => { setHoverOff(false); setHovered(null); }}>
             <button className="drop-btn" aria-expanded={!!drops.svc} aria-haspopup="true" onClick={() => toggleDrop("svc")}>
@@ -250,6 +252,7 @@ export default function Header() {
             </a>
           </li>
         </ul>
+        </nav>
         <div className="navr">
           <button className="iconbtn" id="openSearch" ref={searchBtnRef} aria-label="Search the website" onClick={openSearch}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">

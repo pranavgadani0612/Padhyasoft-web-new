@@ -30,7 +30,7 @@ export default function LeadForm({ pre = "" }) {
     setErrors(errs);
     const firstBad = Object.keys(errs).find((k) => errs[k]);
     if (firstBad) {
-      if (firstBad !== "agree") form.elements[firstBad].focus();
+      form.elements[firstBad].focus(); // also the Privacy Policy checkbox, so its message is read out
       return;
     }
     setStatus("sending");
@@ -52,14 +52,25 @@ export default function LeadForm({ pre = "" }) {
     if (errors[n]) setErrors((x) => ({ ...x, [n]: "" }));
   };
 
+  // maximum lengths (the server cuts at the same or larger sizes)
+  const MAX = { name: 80, email: 254, phone: 20, company: 120 };
   const fld = (n, l, t = "text", ac = "", req = true) => (
     <div className={`field${errors[n] ? " bad" : ""}`}>
       <label htmlFor={`${id}-${n}`}>
         {l}
         {req ? " *" : ""}
       </label>
-      <input id={`${id}-${n}`} name={n} type={t} autoComplete={ac} />
-      <span className="err" aria-live="polite">
+      <input
+        id={`${id}-${n}`}
+        name={n}
+        type={t}
+        autoComplete={ac}
+        maxLength={MAX[n]}
+        inputMode={n === "phone" ? "tel" : undefined}
+        aria-invalid={errors[n] ? true : undefined}
+        aria-describedby={`${id}-${n}-err`}
+      />
+      <span className="err" id={`${id}-${n}-err`} aria-live="polite">
         {errors[n] || ""}
       </span>
     </div>
@@ -95,18 +106,29 @@ export default function LeadForm({ pre = "" }) {
       {sel("timeline", "Timeline (optional)", "Select timeline...", TIMELINE, false)}
       <div className={`field full${errors.message ? " bad" : ""}`}>
         <label htmlFor={`${id}-message`}>Project details *</label>
-        <textarea id={`${id}-message`} name="message" rows="4"></textarea>
+        <textarea id={`${id}-message`} name="message" rows="4" maxLength={3000} aria-invalid={errors.message ? true : undefined}></textarea>
         <span className="err" aria-live="polite">
           {errors.message || ""}
         </span>
       </div>
       <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      <label className={`agree full${errors.agree ? " bad" : ""}`}>
-        <input type="checkbox" name="agree" /> I agree to the{" "}
-        <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">
-          Privacy Policy
-        </a>
-      </label>
+      <div className="full">
+        <label className={`agree${errors.agree ? " bad" : ""}`}>
+          <input
+            type="checkbox"
+            name="agree"
+            aria-invalid={errors.agree ? true : undefined}
+            aria-describedby={`${id}-agree-err`}
+          />{" "}
+          I agree to the{" "}
+          <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">
+            Privacy Policy
+          </a>
+        </label>
+        <span className="agree-err" id={`${id}-agree-err`} aria-live="polite">
+          {errors.agree || ""}
+        </span>
+      </div>
       {sendError && (
         <p className="full" role="alert" style={{ color: "var(--danger)", fontSize: ".9rem", fontWeight: 600 }}>
           {sendError}{" "}

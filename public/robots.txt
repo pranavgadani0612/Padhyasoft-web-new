@@ -1,4 +1,4 @@
-# Padhya Software Technologies – https://www.padhyasoft.com
+# Padhya Software Technologies - https://www.padhyasoft.com
 # Search engines and AI assistants are welcome to read and cite this site (only the form handler in /api/ is excluded).
 
 User-agent: *

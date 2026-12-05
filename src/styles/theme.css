@@ -150,6 +150,11 @@ h2{font-size:clamp(2rem,4.2vw,3.5rem)}
 .hero .ov{font-size:.95rem}
 .hero h1{font-size:clamp(2.35rem,4.9vw,4.4rem);letter-spacing:-.04em;line-height:1.04;margin-bottom:1.8rem}
 .hero h1 .hl{display:block}
+/* phones: let the first two parts run together, so a word like "ERP" is never left alone on a line */
+@media (max-width:640px){.hero h1 .hl:not(.bl){display:inline}}
+/* "Skip to content": hidden until it gets keyboard focus */
+.skip{position:fixed;left:12px;top:-60px;z-index:400;padding:.7rem 1rem;border-radius:6px;background:var(--navy);color:#fff;font-weight:700;transition:top .2s}
+.skip:focus{top:12px;outline:3px solid #8DBBF2;outline-offset:2px}
 .hero h1 .bl{color:#8DBBF2}
 .hero .lead{font-size:1.2rem;color:var(--muted);max-width:52ch;margin-bottom:2.2rem}
 .hero .ctas{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
@@ -524,9 +529,20 @@ footer{background:var(--navy);color:#A9BCDB;font-size:.94rem}
 .ftop h2{color:#fff;font-size:clamp(2rem,4vw,3.2rem);max-width:16ch}
 .foot{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:2.4rem;padding:3.5rem 0}
 footer .flogo img{height:48px;width:auto;margin-bottom:1.2rem}
-footer h4{color:#fff;font-size:.95rem;margin-bottom:1rem}
+footer h3,footer h4{color:#fff;font-size:.95rem;margin-bottom:1rem}
 footer ul{list-style:none;display:grid;gap:.5rem}
 footer a:hover{color:#fff;text-decoration:underline}
+/* phones & tablets: links big enough to tap (44px), and one floating button less */
+@media (max-width:1000px){
+  footer ul{gap:0}
+  footer ul a,footer .social-slot a{display:inline-flex;align-items:center;min-height:44px}
+  footer .social-slot a{min-width:44px;justify-content:center}
+  .util .r a,.util .social-slot a{display:inline-flex;align-items:center;min-height:44px}
+  .util .social-slot a{min-width:44px;justify-content:center}
+  .off a{display:flex;align-items:center;min-height:44px}
+  .off a.off-dir{display:inline-flex}
+}
+@media (max-width:640px){#float .tt{display:none}}
 footer .social-slot{display:flex;gap:.5rem;margin-top:1.3rem}
 footer .social-slot a{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;transition:background .2s}
 footer .social-slot a:hover{background:#fff;color:var(--navy);text-decoration:none}

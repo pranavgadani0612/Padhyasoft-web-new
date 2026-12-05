@@ -56,7 +56,7 @@ S_.web=()=>svg(`<rect x="40" y="30" width="350" height="280" rx="12" fill="${PAL
  <g>${appear(.12,.22)}<rect x="56" y="102" width="318" height="88" rx="6" fill="${B}"/><rect x="70" y="122" width="150" height="12" rx="6" fill="#fff"/><rect x="70" y="142" width="110" height="8" rx="4" fill="#C9D7EC"/><rect x="70" y="162" width="64" height="16" rx="8" fill="#fff"/></g>
  ${[0,1,2].map(i=>`<g>${appear(.22+i*.08,.3+i*.08)}<rect x="${56+i*108}" y="202" width="102" height="92" rx="6" fill="#fff"/><rect x="${66+i*108}" y="212" width="82" height="40" rx="4" fill="${i===1?G:S}" opacity=".7"/><rect x="${66+i*108}" y="262" width="70" height="7" rx="3.5" fill="#C9D5E5"/><rect x="${66+i*108}" y="276" width="50" height="6" rx="3" fill="#E1E8F1"/></g>`).join("")}
  <path d="M380 150l10 10-10 10" fill="none" stroke="${S}" stroke-width="2"/>
- ${ring(440,90,26,.98,"Performance","98")}${ring(440,170,26,1,"SEO","100",.08)}${ring(440,250,26,1,"Accessibility","100",.16)}`);
+ ${ring(440,90,26,1,"Performance","✓")}${ring(440,170,26,1,"SEO","✓",.08)}${ring(440,250,26,1,"Accessibility","✓",.16)}`);
 
 /* Web design: wireframe turns into finished UI under the cursor */
 S_.design=()=>{const boxes=[[70,50,310,34,B],[70,96,190,96,"#6E8FCB"],[272,96,108,96,S],[70,204,96,86,G],[178,204,96,86,B],[286,204,94,86,"#E85D9E"]];

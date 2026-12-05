@@ -114,7 +114,7 @@ export function TermsConditions() {
             <p>Email: <a href="mailto:info@padhyasoft.com">info@padhyasoft.com</a></p>
             <p>Phone: <a href="tel:+919016575815">+91 9016575815</a></p>
             <p>
-              <strong>Denmark Office:</strong> 54 Glentehusene, 2620 Albertslund, Copenhagen, Denmark<br />
+              <strong>Denmark Office:</strong> Glentehusene 54, 2620 Albertslund, Denmark<br />
               Email: <a href="mailto:enquirydk@padhyasoft.com">enquirydk@padhyasoft.com</a> | Phone: <a href="tel:+4571834730">+45 71 83 47 30</a>
             </p>
           </div>

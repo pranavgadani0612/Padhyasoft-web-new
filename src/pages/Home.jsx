@@ -101,7 +101,7 @@ export default function Home() {
           <span className="ov" style={{ color: "var(--sky3)" }}>
             Differentiator
           </span>
-          <h2>QR Code &amp; Track-and-Trace Solutions</h2>
+          <h2>QR Code and Track &amp; Trace Solutions</h2>
           <p>{TRACE_P}</p>
           <ul className="pts">
             {TRACE.map((t, i) => (

@@ -1,7 +1,12 @@
 import { P } from "../data/site.js";
 
 export const validEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
-export const validPhone = (v) => v.replace(/\D/g, "").length >= 8;
+// phone: only digits, spaces, + ( ) - ; 8 to 15 digits (international numbers are at most 15)
+export const validPhone = (v) => {
+  const s = String(v || "").trim();
+  const digits = s.replace(/\D/g, "").length;
+  return /^[+\d\s()-]+$/.test(s) && digits >= 8 && digits <= 15;
+};
 
 export function leadText(d, src) {
   return `Hi Padhya Software Technologies, I'd like a free consultation.${src ? ` (via ${src})` : ""}\nName: ${d.name}\nEmail: ${d.email}\nPhone: ${d.phone}\nCompany: ${d.company || "-"}\nService: ${d.service}\nEngagement: ${d.engagement || "-"}\nBudget: ${d.budget || "-"}\nTimeline: ${d.timeline || "-"}\nDetails: ${d.message || "-"}`;

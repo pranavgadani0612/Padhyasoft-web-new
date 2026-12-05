@@ -30,6 +30,8 @@
 .lead-form .agree{display:flex;align-items:center;gap:.7rem;font-size:.95rem;color:var(--muted);min-height:44px;padding:.35rem 0;cursor:pointer}
 .lead-form .agree input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--accent);cursor:pointer}
 .lead-form .agree.bad{color:var(--danger)}
+.lead-form .agree-err{display:block;color:var(--danger);font-size:.82rem;font-weight:600;min-height:0}
+.lead-form .agree-err:empty{display:none}
 .lead-form .agree a{text-decoration:underline}
 .lead-form .submit{grid-column:1/-1;justify-content:center;position:relative}
 .lead-form .submit.loading span::before{content:"";display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;margin-right:.6rem;vertical-align:-2px;animation:spin .7s linear infinite}
@@ -50,8 +52,9 @@
 /* floating action stack (sits above the chat button) */
 #float{position:fixed;right:22px;bottom:calc(96px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:.7rem;z-index:90;transform:translateX(110px);transition:transform .6s var(--ease-out)}
 #float.in{transform:none}
-#float a{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 24px rgba(10,20,40,.22);transition:transform .2s var(--ease-out);position:relative}
-#float a:hover{transform:scale(1.07)}
+#float a,#float button{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 24px rgba(10,20,40,.22);transition:transform .2s var(--ease-out);position:relative}
+#float button{padding:0;font:inherit;cursor:pointer}
+#float a:hover,#float button:hover{transform:scale(1.07)}
 #float svg{width:22px;height:22px}
 #float .wa{background:#25D366;color:#fff}
 #float .cl{background:var(--float-call);color:#fff}
@@ -59,7 +62,7 @@
 #float .tt.show{opacity:1;pointer-events:auto}
 #float .tt .ring{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);transform:rotate(-90deg)}
 #float .tip{position:absolute;right:62px;top:50%;transform:translate(8px,-50%);background:var(--cb-head);color:#fff;font-size:.8rem;font-weight:600;padding:.35rem .7rem;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s}
-#float a:hover .tip{opacity:1;transform:translate(0,-50%)}
+#float a:hover .tip,#float button:hover .tip,#float button:focus-visible .tip{opacity:1;transform:translate(0,-50%)}
 
 /* ---------- chatbot ---------- */
 .cb{position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:120;font-family:var(--body)}

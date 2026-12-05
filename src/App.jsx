@@ -153,6 +153,19 @@ export default function App() {
 
   return (
     <UIContext.Provider value={ui}>
+      {/* keyboard / screen-reader users: jump straight to the page content */}
+      <a
+        className="skip"
+        href="#app"
+        onClick={(e) => {
+          e.preventDefault();
+          const m = document.getElementById("app");
+          m?.focus({ preventScroll: true });
+          m?.scrollIntoView();
+        }}
+      >
+        Skip to content
+      </a>
       <Preloader />
       <ProgressBar />
       <UtilBar />

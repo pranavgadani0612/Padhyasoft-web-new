@@ -65,13 +65,13 @@ export function FloatButtons() {
     const t = setTimeout(() => setShown(true), 1500);
     return () => clearTimeout(t);
   }, []);
-  const toTop = (e) => {
-    e.preventDefault();
+  const toTop = () => {
     scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    document.getElementById("app")?.focus({ preventScroll: true }); // keyboard users continue from the top too
   };
   return (
     <div id="float" className={shown ? "in" : undefined}>
-      <a className="tt" ref={ttRef} href="#" aria-label="Back to top" onClick={toTop}>
+      <button type="button" className="tt" ref={ttRef} aria-label="Back to top" onClick={toTop}>
         <svg className="ring" viewBox="0 0 52 52" fill="none">
           <circle ref={ringRef} cx="26" cy="26" r="24" stroke="#1B4999" strokeWidth="2" strokeDasharray="151" strokeDashoffset="151" />
         </svg>
@@ -79,7 +79,7 @@ export function FloatButtons() {
           <path d="M12 5l-7 7h4v7h6v-7h4z" />
         </svg>
         <span className="tip">Back to top</span>
-      </a>
+      </button>
       <a className="cl" href={`tel:${P.phone}`} aria-label="Call Padhya Software Technologies">
         <svg viewBox="0 0 24 24" fill="currentColor">
           <path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z" />

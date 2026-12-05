@@ -169,7 +169,6 @@ export function NumsSection() {
             <span className="ov">Achievement</span>
             <h2>Seven years of delivery, in numbers</h2>
           </div>
-          <p>Seven years of building software for enterprises and growing companies.</p>
         </div>
         <div className="nums">
           {STATS.map(([n, l], i) => (

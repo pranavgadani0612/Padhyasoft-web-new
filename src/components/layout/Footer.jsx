@@ -23,7 +23,7 @@ export default function Footer() {
             </div>
           </div>
           <div>
-            <h4>Services</h4>
+            <h3>Services</h3>
             <ul>
               {SERVICES.map((s) => (
                 <li key={s.slug}>
@@ -33,7 +33,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Industries</h4>
+            <h3>Industries</h3>
             <ul>
               {INDUSTRIES.map((i) => (
                 <li key={i.name}>
@@ -43,7 +43,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Company</h4>
+            <h3>Company</h3>
             <ul>
               <li><a href="/about">About</a></li>
               <li><a href="/blogs">Blogs</a></li>
@@ -53,7 +53,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Offices</h4>
+            <h3>Offices</h3>
             <ul>
               <li style={{ color: "#fff", fontWeight: 700 }}>India</li>
               <li><a href={`mailto:${P.email}`}>{P.email}</a></li>

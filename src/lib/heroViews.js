@@ -114,7 +114,7 @@ V.webdevelopment = () => {
       card(268, 18, 312, 304) + r(268, 18, 312, 30, C.w, 8) + `<circle cx="284" cy="33" r="5" fill="${C.blue}"/>` + [0, 1, 2, 3].map((i) => bar(420 + i * 38, 30, 28, C.line)).join("") + r(268, 48, 312, 1, C.line, 0) +
       r(280, 60, 288, 100, C.sky, 8) + bar(296, 80, 150, C.navy, 10) + bar(296, 98, 120, C.navy, 10) + bar(296, 120, 170, C.sky3) + btn(296, 132, 90, "Get started") +
       [0, 1, 2].map((i) => `${card(280 + i * 98, 172, 90, 94)}${r(290 + i * 98, 182, 24, 24, [C.blue2, C.green, C.amber][i], 6, 'fill-opacity=".18"')}${bar(290 + i * 98, 216, 60, C.navy)}${bar(290 + i * 98, 230, 70)}${bar(290 + i * 98, 242, 50)}`).join("") +
-      `<circle cx="548" cy="296" r="15" fill="none" stroke="${C.line}" stroke-width="4"/><circle cx="548" cy="296" r="15" fill="none" stroke="${C.green}" stroke-width="4" stroke-dasharray="92 95" transform="rotate(-90 548 296)"/>${t(548, 299.5, 9, "98", C.navy, 800, "middle")}${t(526, 300, 8.5, "Performance", C.muted, 600, "end")}`
+      `<circle cx="548" cy="296" r="15" fill="none" stroke="${C.line}" stroke-width="4"/><circle cx="548" cy="296" r="15" fill="none" stroke="${C.green}" stroke-width="4" stroke-dasharray="95 95" transform="rotate(-90 548 296)"/>${t(548, 299.5, 9, "✓", C.navy, 800, "middle")}${t(526, 300, 8.5, "Performance", C.muted, 600, "end")}`
   );
 };
 

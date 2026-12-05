@@ -78,7 +78,9 @@ export function SocialLinks() {
 /* Number that counts up when it scrolls into view */
 export function Counter({ end }) {
   const ref = useRef(null);
-  const [v, setV] = useState(() => (typeof window === "undefined" ? end : 0)); // pre-rendered HTML shows the real number
+  // the real number is shown from the start (pre-rendered HTML, crawlers, no-JS visitors);
+  // the count-up from 0 only plays once the counter scrolls into view
+  const [v, setV] = useState(end);
   useEffect(() => {
     let raf = 0;
     const io = new IntersectionObserver(

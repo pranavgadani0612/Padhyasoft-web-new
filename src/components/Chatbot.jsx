@@ -13,7 +13,7 @@ import { T } from "../lib/botText.js";
 const newSessionId = () => "wc_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
 
 const KEY = "padhya-chat-v1";
-const MAIN = [["Our services", "services"], ["ERP & automation", "erp"], ["QR & track and trace", "trace"], ["Pricing", "pricing"], ["Book free consultation", "book"], ["WhatsApp us", "whatsapp"], ["Call us", "call"]];
+const MAIN = [["Our services", "services"], ["ERP & automation", "erp"], ["QR & Track & Trace", "trace"], ["Pricing", "pricing"], ["Book free consultation", "book"], ["WhatsApp us", "whatsapp"], ["Call us", "call"]];
 const CANCEL = [["Cancel", "cancel"]];
 
 function ChipIcon({ id }) {
@@ -155,7 +155,7 @@ export default function Chatbot() {
         gu: "માફ કરજો, આ હું બરાબર સમજી ન શક્યો. તમે services, pricing, ERP, વેબસાઇટ, એપ કે track & trace વિશે પૂછી શકો – અથવા અમારી ટીમ સાથે સીધી વાત કરો.",
         hi: "माफ़ कीजिए, यह मैं ठीक से समझ नहीं पाया। आप services, pricing, ERP, वेबसाइट, ऐप या track & trace के बारे में पूछ सकते हैं – या हमारी टीम से सीधे बात कीजिए।",
       }[lang] || "Sorry, I didn't quite catch that. You can ask me about our services, pricing, ERP, websites, apps or track & trace – or talk to our team directly.";
-      const GUESS = { pricing: "Pricing", erp: "ERP & automation", trace: "QR & track and trace", services: "Our services", contact: "Contact details", location: "Office address", tech: "Technologies", hire: "Hire developers", support: "Support", about: "About Padhya Software Technologies", timeline: "Project timelines", process: "Our process", portfolio: "Our work", hosting: "Hosting & domain" };
+      const GUESS = { pricing: "Pricing", erp: "ERP & automation", trace: "QR & Track & Trace", services: "Our services", contact: "Contact details", location: "Office address", tech: "Technologies", hire: "Hire developers", support: "Support", about: "About Padhya Software Technologies", timeline: "Project timelines", process: "Our process", portfolio: "Our work", hosting: "Hosting & domain" };
       const chips = [["Our services", "services"], ["Book free consultation", "book"], ["Talk to a human", "whatsapp"]];
       if (guess && GUESS[guess] && guess !== "services") chips.unshift([`Did you mean: ${GUESS[guess]}?`, guess]);
       return bot(txt, null, chips);
